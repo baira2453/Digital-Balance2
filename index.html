@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Офлайн-лаборатория цифрового баланса: анализатор привычек на дофаминовые ловушки, квиз, формула реальной жизни и 7 оффлайн-шагов. Наука и маленькие шаги, без морализаторства.">
+  <meta name="theme-color" content="#060b16">
+  <title>Баланс — жизнь за пределами экрана · офлайн-лаборатория</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z' fill='%230e3b2e' stroke='%232ce0a6' stroke-width='1.6'/%3E%3Cpath d='M8.5 12l2.4 2.4L15.5 9.5' fill='none' stroke='%232ce0a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="grad-mint" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2ce0a6"/><stop offset="1" stop-color="#3fa4ff"/>
+      </linearGradient>
+      <linearGradient id="grad-violet" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#3fa4ff"/>
+      </linearGradient>
+      <linearGradient id="grad-amber" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4d6d"/>
+      </linearGradient>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-tilde" viewBox="0 0 24 24"><path d="M4 13c2.5-3.5 5.5-3.5 8 0s5.5 3.5 8 0"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 8.5A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19L12 3Z"/><path d="M12 10v4M12 17v.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="M8.5 12l2.4 2.4 4.6-5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6.5 6.6 6.5 11a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3Z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M3.5 3.5l17 17"/></symbol>
+      <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7c-1.2-1-3-1.6-4.6-.8C4.6 7.6 3.6 11 5 14.6c1.2 3.2 3.2 6 5.2 6 1 0 1.3-.6 1.8-.6s.8.6 1.8.6c2 0 4-2.8 5.2-6 1.4-3.6.4-7-2.4-8.4C15 5.4 13.2 6 12 7Z"/><path d="M12 7c0-2 1-3.5 3-4.5"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/><path d="M9.5 20h5M10.5 22.5h3"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-7 18-3.5-7.5L3 10l18-7Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8c0 6.2-9 11.7-9 11.7Z"/><path d="M5 12h4l1.5-2.5 2 4L14 12h5"/></symbol>
+    </defs>
+  </svg>
+  <header class="site-head" id="site-head">
+    <div class="head-progress" aria-hidden="true"><span id="head-bar"></span></div>
+    <nav class="nav container" aria-label="Основная навигация">
+      <a class="brand" href="#scanner">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z" fill="none" stroke="url(#grad-mint)" stroke-width="1.8"/>
+          <path d="M6.5 12h3l1.3-2.6 2.2 5 1.4-2.4h3.1" fill="none" stroke="url(#grad-mint)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text"><strong>Баланс</strong><small>офлайн-лаборатория</small></span>
+      </a>
+      <div class="nav__menu" id="nav-menu">
+        <a class="nav__link" href="#scanner">Анализатор</a>
+        <a class="nav__link" href="#dossier">Досье</a>
+        <a class="nav__link" href="#quiz">Квиз</a>
+        <a class="nav__link" href="#formula">Формула жизни</a>
+        <a class="nav__link" href="#challenge">Челлендж</a>
+        <a class="nav__link" href="#method">Метод</a>
+        <a class="btn btn--small nav__cta" href="#request">Сдать привычку</a>
+      </div>
+      <button class="burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="scanner" data-nav>
+      <canvas id="hero-canvas" aria-hidden="true">Декоративный фон с частицами.</canvas>
+      <div class="orb orb--mint" data-parallax="0.14" aria-hidden="true"></div>
+      <div class="orb orb--violet" data-parallax="0.22" aria-hidden="true"></div>
+      <div class="orb orb--coral" data-parallax="0.08" aria-hidden="true"></div>
+      <p class="hero__ghost" data-parallax="0.1" aria-hidden="true">OFFLINE</p>
+
+      <div class="container hero__grid">
+        <div class="hero__intro">
+          <p class="eyebrow" data-reveal data-delay="0"><span class="pulse-dot" aria-hidden="true"></span>Конкурс «Точка выбора» · направление №6</p>
+          <h1 data-reveal data-delay="90">Цифровой баланс:
+            <em class="hero__em">жизнь за пределами экрана
+              <svg class="ecg" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M0 12h60l10-8 12 14 10-16 12 18 8-8h68l10-8 12 14 10-16 12 18 8-8h68" fill="none" stroke="url(#grad-mint)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </em>
+          </h1>
+          <p class="lede" data-reveal data-delay="180">Диагностический центр цифрового баланса: проверяем привычки на «дофаминовые ловушки», тренируем внимание и собираем формулу дня, которую не заменит ни один экран. Спокойно, по науке, маленькими шагами — без «телефон — зло».</p>
+          <div class="hero__cta" data-reveal data-delay="270">
+            <a class="btn" href="#quiz"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Пройти квиз</a>
+            <a class="btn btn--ghost" href="#dossier">Открыть досье<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <ul class="hero__stats" data-reveal data-delay="360">
+            <li><span class="stat-num" data-count="12">0</span><span class="stat-label">досье с вердиктом</span></li>
+            <li><span class="stat-num" data-count="20" data-suffix="+">0</span><span class="stat-label">научных источников</span></li>
+            <li><span class="stat-num" data-count="8">0</span><span class="stat-label">вопросов тренажёра</span></li>
+          </ul>
+          <ul class="hero__trust" data-reveal data-delay="450">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Без рекламы и трекеров</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Данные — только в твоём браузере</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Обновлено: ноябрь 2026</li>
+          </ul>
+        </div>
+
+        <div class="hero__scanner" data-reveal data-delay="220">
+          <div class="scanner" id="scanner-panel">
+            <div class="scanner__head">
+              <span class="led" id="scan-led" aria-hidden="true"></span>
+              <span class="mono scanner__title">АНАЛИЗАТОР ЦИФРОВЫХ ПРИВЫЧЕК · v2.1</span>
+              <button class="btn-icon" id="scan-dice" type="button" aria-label="Подставить случайное утверждение" title="Случайное утверждение">
+                <svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg>
+              </button>
+            </div>
+            <div class="scanner__screen" id="scan-screen">
+              <label class="mono scanner__label" for="scan-select">Утверждение на анализ</label>
+              <select id="scan-select"></select>
+              <div id="scan-custom-row" hidden>
+                <label class="mono scanner__label" for="scan-custom">Своя формулировка</label>
+                <input type="text" id="scan-custom" maxlength="140" autocomplete="off"
+                       placeholder="Например: «уведомления мне не мешают»">
+              </div>
+              <p class="field__error" id="scan-error"></p>
+              <div class="scanner__beam" aria-hidden="true"></div>
+              <div class="scanner__log mono" id="scan-log" aria-hidden="true"></div>
+            </div>
+            <div class="scanner__controls">
+              <button class="btn btn--wide" id="scan-run" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Сканировать
+              </button>
+              <div class="scan-progress" aria-hidden="true"><span id="scan-bar"></span></div>
+              <p class="mono scan-status" id="scan-status" role="status">Готов к анализу. Выбери утверждение или введи своё.</p>
+            </div>
+            <div class="scan-result" id="scan-result">
+              <p class="scan-result__idle"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Здесь появится вердикт: ловушка, контролируемо или полезно — с механизмом и источником.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="ticker" aria-label="Короткие проверенные факты о цифровой жизни">
+      <div class="ticker__track" id="ticker-track"></div>
+    </aside>
+    <section class="section section--dossier" id="dossier" data-nav>
+      <span class="section__num" aria-hidden="true">01</span>
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>01 · Досье</p>
+          <h2>Досье цифровых привычек</h2>
+          <p class="section__sub">12 утверждений о телефонах, лентах и внимании. Нажми на карточку — она перевернётся и покажет вердикт, механизм и источник. Фильтруй по темам и вердиктам.</p>
+        </header>
+        <div class="dossier__summary" data-reveal>
+          <div class="donut-wrap" id="donut-wrap">
+            <svg id="donut-svg" viewBox="0 0 120 120" role="img" aria-label="Диаграмма вердиктов каталога"></svg>
+            <p class="donut__center"><strong id="donut-total">12</strong><span>досье</span></p>
+          </div>
+          <ul class="donut-legend" id="donut-legend"></ul>
+          <div class="summary__meta">
+            <p class="mono">Средняя сила доказательств</p>
+            <p class="summary__avg"><span class="dots" id="avg-dots" role="img"></span><strong id="avg-label"></strong></p>
+            <p class="summary__hint">Оценка по качеству исследований: метаанализы и систематические обзоры — выше, отдельные эксперименты — ниже.</p>
+          </div>
+        </div>
+        <div class="dossier__toolbar" data-reveal>
+          <div class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="dossier-search" placeholder="Поиск по формулировкам…" aria-label="Поиск по каталогу цифровых привычек">
+          </div>
+          <div class="chip-group" id="cat-chips" role="group" aria-label="Фильтр по категориям"></div>
+          <div class="chip-group" id="verdict-chips" role="group" aria-label="Фильтр по вердикту"></div>
+          <button class="btn-icon" id="filter-reset" type="button" aria-label="Сбросить фильтры" title="Сбросить фильтры">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>
+          </button>
+          <output class="mono dossier__count" id="dossier-count">Показано 12 из 12</output>
+        </div>
+        <div class="myth-grid" id="myth-grid"></div>
+        <noscript><p class="noscript-note">Включите JavaScript, чтобы увидеть досье цифровых привычек и интерактивные элементы.</p></noscript>
+        <div class="dossier__empty" id="dossier-empty" hidden>
+          <svg class="icon icon--xl" aria-hidden="true"><use href="#i-search"/></svg>
+          <p>По таким условиям ничего не нашлось.</p>
+          <button class="btn btn--ghost" id="empty-reset" type="button">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+    <section class="section section--quiz" id="quiz" data-nav>
+      <span class="section__num" aria-hidden="true">02</span>
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>02 · Тренажёр</p>
+          <h2>Квиз: ловушка или полезно?</h2>
+          <p class="section__sub">Восемь утверждений из наших досье. После каждого ответа — разбор с источником, в конце — персональные рекомендации по цифровой гигиене.</p>
+        </header>
+        <div class="quiz" data-reveal>
+          <div class="quiz__top">
+            <span class="mono quiz__step" id="quiz-step">8 утверждений</span>
+            <div class="quiz__segs" id="quiz-segs" aria-hidden="true"></div>
+            <p class="quiz__score mono">
+              <span id="quiz-score">Счёт 0</span>
+              <span id="quiz-streak" hidden><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="quiz-streak-n">0</span></span>
+              <span class="quiz__best" id="quiz-best">Рекорд: —</span>
+            </p>
+          </div>
+          <div class="quiz__stage" id="quiz-stage"></div>
+          <p class="visually-hidden" id="quiz-live" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <section class="section section--formula" id="formula" data-nav>
+      <span class="section__num" aria-hidden="true">03</span>
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>03 · Калькуляторы</p>
+          <h2>Формула реальной жизни</h2>
+          <p class="section__sub">Вода, сон и шаги — три опоры, которые не заменит ни один экран. Двигай ползунки: всё пересчитывается мгновенно.</p>
+        </header>
+        <div class="calc" data-reveal>
+          <div class="calc__tabs" role="tablist" aria-label="Калькуляторы">
+            <button class="calc__tab is-active" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="true" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-droplet"/></svg>Вода
+            </button>
+            <button class="calc__tab" role="tab" id="tab-sleep" aria-controls="panel-sleep" aria-selected="false" tabindex="-1" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Сон
+            </button>
+            <button class="calc__tab" role="tab" id="tab-steps" aria-controls="panel-steps" aria-selected="false" tabindex="-1" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Шаги
+            </button>
+          </div>
+          <div class="calc__panel" id="panel-water" role="tabpanel" aria-labelledby="tab-water">
+            <div class="calc__grid">
+              <div class="calc__controls">
+                <div class="field">
+                  <div class="field__row"><label for="w-weight">Вес</label><output class="mono chip-mono" id="w-weight-out" for="w-weight">65 кг</output></div>
+                  <input type="range" id="w-weight" min="40" max="120" step="1" value="65">
+                </div>
+                <div class="field">
+                  <label for="w-activity">Активность за день</label>
+                  <select id="w-activity">
+                    <option value="0" selected>Мало движения</option>
+                    <option value="1">≈ 30 минут активности</option>
+                    <option value="2">≈ 60 минут активности</option>
+                    <option value="3">90+ минут / тренировка</option>
+                  </select>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="w-heat">
+                  <span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span>
+                  <span class="switch__label"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Жара или душное помещение</span>
+                </label>
+              </div>
+              <div class="calc__result">
+                <div class="ring-wrap">
+                  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                    <circle class="ring__track" cx="60" cy="60" r="52"/>
+                    <circle class="ring__bar" id="water-ring-bar" cx="60" cy="60" r="52" stroke="url(#grad-mint)" transform="rotate(-90 60 60)"/>
+                  </svg>
+                  <p class="ring__label"><strong id="water-liters">—</strong><span>в день</span></p>
+                </div>
+                <ul class="calc__facts">
+                  <li>≈ <output id="w-glasses">9</output> стаканов по 250 мл</li>
+                  <li>~20% воды обычно покрывает еда</li>
+                  <li>Главный датчик — жажда, а не «ровно 8 стаканов»</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="calc__panel" id="panel-sleep" role="tabpanel" aria-labelledby="tab-sleep" hidden>
+            <div class="calc__grid">
+              <div class="calc__controls">
+                <div class="field">
+                  <label for="s-age">Возраст</label>
+                  <select id="s-age">
+                    <option value="teen">14–17 лет</option>
+                    <option value="adult" selected>18–64 года</option>
+                    <option value="senior">65+ лет</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s-wake">Во сколько подъём?</label>
+                  <input type="time" id="s-wake" value="07:00">
+                </div>
+                <p class="calc__hint">Сон идёт циклами ≈ 90 минут. Просыпаться легче в конце цикла. В расчёт добавлено 15 минут на засыпание.</p>
+              </div>
+              <div class="calc__result">
+                <p class="sleep-range"><strong id="s-range">7–9 ч</strong><span>рекомендация National Sleep Foundation</span></p>
+                <div class="sleep-beds" id="s-beds"></div>
+                <p class="calc__hint">Подсвеченные варианты попадают в рекомендованный диапазон.</p>
+              </div>
+            </div>
+          </div>
+          <div class="calc__panel" id="panel-steps" role="tabpanel" aria-labelledby="tab-steps" hidden>
+            <div class="field">
+              <div class="field__row"><label for="st-steps">Шагов в день</label><output class="mono chip-mono" id="st-steps-out" for="st-steps">6 500</output></div>
+              <input type="range" id="st-steps" min="0" max="15000" step="250" value="6500">
+            </div>
+            <div class="steps-stats">
+              <p class="steps-stats__main"><strong id="st-risk">−24%</strong><span>к риску преждевременной смерти*</span></p>
+              <p><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="st-min">≈ 65 мин ходьбы</span></p>
+              <p><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><span id="st-km">≈ 4,6 км</span></p>
+            </div>
+            <svg id="steps-chart" viewBox="0 0 560 250" role="img" aria-label="График: снижение риска в зависимости от числа шагов"></svg>
+            <p class="calc__footnote">*Оценка по метаанализам (Eur J Prev Cardiol, 2023; Lancet Public Health, 2022) относительно ~2 000 шагов в день. Индивидуальный эффект зависит от возраста и темпа ходьбы.</p>
+          </div>
+
+          <p class="calc__disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Калькуляторы — просветительские ориентиры для здоровых людей, они не заменяют консультацию врача.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section--challenge" id="challenge" data-nav>
+      <span class="section__num" aria-hidden="true">04</span>
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>04 · Челлендж</p>
+          <h2>7 шагов к оффлайн-жизни</h2>
+          <p class="section__sub">Не «идеальная жизнь с понедельника», а семь маленьких действий на сегодня. Отмечай выполненное — прогресс сохранится в этом браузере.</p>
+        </header>
+        <div class="challenge" data-reveal>
+          <div class="challenge__side">
+            <div class="ring-wrap" id="ch-ring-anchor">
+              <svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                <circle class="ring__track" cx="60" cy="60" r="52"/>
+                <circle class="ring__bar" id="ch-ring-bar" cx="60" cy="60" r="52" stroke="url(#grad-amber)" transform="rotate(-90 60 60)"/>
+              </svg>
+              <p class="ring__label"><strong id="ch-count">0/7</strong><span>сегодня</span></p>
+            </div>
+            <p class="challenge__status" id="ch-status">Начни с одного пункта — этого уже достаточно.</p>
+            <button class="btn btn--ghost btn--small" id="ch-reset" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>Сбросить день
+            </button>
+            <p class="mono challenge__hint">Обнуляется каждый день · хранится локально</p>
+          </div>
+          <ul class="habit-list" id="habit-list"></ul>
+        </div>
+      </div>
+    </section>
+>
+    <section class="section section--method" id="method" data-nav>
+      <span class="section__num" aria-hidden="true">05</span>
+      <div class="container method__grid">
+        <div class="method__intro" data-reveal>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>05 · Метод</p>
+          <h2>Цифровая гигиена: 4 шага</h2>
+          <p class="section__sub">Осознанный выбор вместо автопилота. Четыре шага, которые возвращают управление вниманием — без запретов и морализаторства.</p>
+          <svg class="method__art" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z" fill="none" stroke="url(#grad-mint)" stroke-width="0.7"/>
+            <path d="M6.5 12h3l1.3-2.6 2.2 5 1.4-2.4h3.1" fill="none" stroke="url(#grad-mint)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="mono method__credit">Приёмы поведенческого дизайна и цифровой гигиены</p>
+        </div>
+        <div class="method__steps">
+          <ol class="step-list">
+            <li class="step-card" data-reveal><span class="mono step-num">01</span><h3>Заметить триггер</h3><p>Что запускает автопилот: скука, тревога, красный бейдж, звук? Поймай момент, когда рука сама тянется к телефону, и назови причину. Названный триггер теряет половину силы.</p></li>
+            <li class="step-card" data-reveal data-delay="80"><span class="mono step-num">02</span><h3>Убрать соблазн из среды</h3><p>Сила воли — ресурс конечный, а дизайн среды работает круглосуточно. Унеси соцсети с первого экрана, отключи неважные пуши, заряжай телефон вне спальни. Меньше триггеров — меньше решений.</p></li>
+            <li class="step-card" data-reveal data-delay="160"><span class="mono step-num">03</span><h3>Заменить оффлайн-альтернативой</h3><p>Пустоту заполнит лента, если её не заполнить тебе. Держи под рукой замену: книга у кровати, кроссовки у двери, звонок другу вместо переписки. Привычку не стирают — её замещают.</p></li>
+            <li class="step-card" data-reveal data-delay="240"><span class="mono step-num">04</span><h3>Проверить самочувствие</h3><p>Через неделю спроси себя: как сплю, сколько раз проверял телефон без цели, что успел в оффлайне? Оставь то, что улучшило день. Цифровая гигиена — это настройка, а не аскеза.</p></li>
+          </ol>
+          <div class="flags" data-reveal>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Флаги дофаминовых ловушек</h3>
+            <ul class="flag-list">
+              <li class="flag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Бесконечная лента</li>
+              <li class="flag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Автоплей</li>
+              <li class="flag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Pull-to-refresh</li>
+              <li class="flag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Стрики и серии</li>
+              <li class="flag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Красные бейджи</li>
+              <li class="flag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>«Ещё одно видео»</li>
+              <li class="flag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>FOMO-сторис</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--request" id="request" data-nav>
+      <span class="section__num" aria-hidden="true">06</span>
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>06 · Заявка</p>
+          <h2>Сдай привычку в лабораторию</h2>
+          <p class="section__sub">Заметил(а) цифровую привычку, которая управляет тобой? Добавь её в очередь на разбор. Заявки хранятся только в твоём браузере и никуда не отправляются.</p>
+        </header>
+
+        <div class="request__grid">
+          <form class="request-form" id="myth-form" novalidate data-reveal>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Не заполняйте это поле</label>
+              <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-name">Имя или ник <span class="opt">необязательно</span></label>
+              <input type="text" id="f-name" maxlength="40" autocomplete="nickname" aria-describedby="e-name" placeholder="Как подписать заявку?">
+              <p class="field__error" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-cat">Категория</label>
+              <select id="f-cat" aria-describedby="e-cat">
+                <option value="">Выбери категорию…</option>
+                <option value="scroll">Лента и скролл</option>
+                <option value="attention">Внимание</option>
+                <option value="sleep">Сон и экраны</option>
+                <option value="social">Соцсети и Я</option>
+                <option value="body">Тело и оффлайн</option>
+                <option value="habits">Привычки и уведомления</option>
+              </select>
+              <p class="field__error" id="e-cat"></p>
+            </div>
+            <div class="field">
+              <label for="f-text">Формулировка привычки</label>
+              <textarea id="f-text" rows="4" maxlength="280" aria-describedby="e-text" placeholder="Например: «беру телефон в кровать и листаю ленту до часу ночи»"></textarea>
+              <div class="field__meta"><p class="field__error" id="e-text"></p><span class="mono char-count" id="f-count">0/280</span></div>
+            </div>
+            <div class="field">
+              <label for="f-source">Где это происходит? <span class="opt">необязательно</span></label>
+              <input type="text" id="f-source" maxlength="120" aria-describedby="e-source" placeholder="Приложение, ситуация, время дня…">
+              <p class="field__error" id="e-source"></p>
+            </div>
+            <div class="consent-row">
+              <label class="consent">
+                <input type="checkbox" id="f-consent" aria-describedby="e-consent">
+                <span class="consent__box" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+                <span class="consent__text">Разрешаю сохранить заявку локально в моём браузере</span>
+              </label>
+              <button class="linklike" type="button" data-privacy>Политика конфиденциальности</button>
+            </div>
+            <p class="field__error" id="e-consent"></p>
+            <div class="form__actions">
+              <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Отправить в очередь</button>
+              <p class="form__note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Без сервера и трекеров: заявку видит только этот браузер.</p>
+            </div>
+          </form>
+
+          <aside class="request__side" data-reveal data-delay="120">
+            <div class="subs">
+              <div class="subs__head">
+                <h3>Мои заявки <span class="chip-mono mono" id="subs-count">0</span></h3>
+                <div class="subs__actions">
+                  <button class="btn-icon" id="subs-export" type="button" aria-label="Скачать заявки в JSON" title="Скачать JSON">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                  </button>
+                  <button class="btn btn--ghost btn--small" id="subs-clear" type="button">Очистить</button>
+                </div>
+              </div>
+              <ul class="subs__list" id="subs-list"></ul>
+              <p class="subs__empty" id="subs-empty">Пока пусто. Заявки появятся здесь и переживут перезагрузку страницы.</p>
+            </div>
+            <div class="privacy-card">
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#i-shield"/></svg>
+              <p><strong>Данные не покидают устройство.</strong> Ни аналитики, ни cookies, ни передачи на сервер.</p>
+              <button class="btn btn--ghost btn--small" type="button" data-privacy>Как мы храним данные</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="#scanner">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z" fill="none" stroke="url(#grad-mint)" stroke-width="1.8"/>
+            <path d="M6.5 12h3l1.3-2.6 2.2 5 1.4-2.4h3.1" fill="none" stroke="url(#grad-mint)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand__text"><strong>Баланс</strong><small>офлайн-лаборатория</small></span>
+        </a>
+        <p class="foot__disclaimer">Просветительский проект. Материалы не являются медицинской или психологической консультацией: если цифровые привычки серьёзно мешают жизни, обратись к специалисту.</p>
+      </div>
+      <nav class="foot__nav" aria-label="Разделы сайта">
+        <h4>Разделы</h4>
+        <a href="#scanner">Анализатор привычек</a>
+        <a href="#dossier">Досье</a>
+        <a href="#quiz">Квиз</a>
+        <a href="#formula">Формула жизни</a>
+        <a href="#challenge">Челлендж</a>
+        <a href="#method">Цифровая гигиена</a>
+      </nav>
+      <div class="foot__sources">
+        <h4>Источники</h4>
+        <a href="https://www.who.int" target="_blank" rel="noopener noreferrer">WHO<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="https://aasm.org" target="_blank" rel="noopener noreferrer">NSF / AASM<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="https://www.aao.org" target="_blank" rel="noopener noreferrer">AAO<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="https://www.cochrane.org" target="_blank" rel="noopener noreferrer">Cochrane<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="https://www.apa.org" target="_blank" rel="noopener noreferrer">APA<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer">PubMed<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+      <div class="foot__meta">
+        <h4>Проект</h4>
+        <button class="linklike" type="button" data-privacy>Политика конфиденциальности</button>
+        <a class="foot__top" href="#scanner">Наверх<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+    <div class="container foot__base">
+      <p>© <span id="year">2026</span> · Конкурс «Точка выбора» · направление №6 «Цифровой баланс: жизнь за пределами экрана»</p>
+      <p class="mono">Шихов Байрамбек Ибрагимович · ИСиП-241</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" hidden>
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h2 id="privacy-title">Политика конфиденциальности</h2>
+        <button class="btn-icon" id="privacy-close" type="button" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="mono modal__date">Редакция от 20 ноября 2026 · учебный проект</p>
+        <h3>Что хранится</h3>
+        <p>Только в localStorage твоего браузера, только после твоего действия:</p>
+        <ul>
+          <li><code>balance:submissions</code> — заявки на разбор цифровых привычек (после согласия в форме);</li>
+          <li><code>balance:challenge</code> — отметки чек-листа оффлайн-шагов за текущий день;</li>
+          <li><code>balance:quizBest</code> — лучший результат квиза.</li>
+        </ul>
+        <h3>Чего мы не делаем</h3>
+        <ul>
+          <li>не отправляем ничего на сервер — у проекта нет бэкенда;</li>
+          <li>не используем cookies, аналитику, рекламу и сторонние скрипты;</li>
+          <li>не собираем контакты и персональные данные: имя в заявке — по желанию.</li>
+        </ul>
+        <h3>Твои права</h3>
+        <p>Данные хранятся, пока ты не очистишь хранилище браузера или не нажмёшь кнопку ниже. Удаление необратимо и мгновенно.</p>
+        <button class="btn btn--coral" id="data-wipe" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Удалить все мои данные
+        </button>
+        <p class="modal__small">Основание обработки — согласие (чекбокс в форме). Проект выполнен в учебных целях; оператор — автор студенческой работы.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Уведомления"></div>
+  <noscript><div class="noscript-banner">JavaScript отключён: интерактивные модули (анализатор, квиз, калькуляторы) недоступны.</div></noscript>
+</body>
+</html>
